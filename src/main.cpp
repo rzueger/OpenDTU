@@ -18,6 +18,7 @@
 #include "NetworkSettings.h"
 #include "NtpSettings.h"
 #include "PinMapping.h"
+#include "PvPush.h"
 #include "RestartHelper.h"
 #include "Scheduler.h"
 #include "SunPosition.h"
@@ -126,6 +127,11 @@ void setup()
     InverterSettings.init(scheduler);
 
     Datastore.init(scheduler);
+
+    // Initialize PvPush (HTTPS push of inverter data, config in /pvpush.json)
+    ESP_LOGI(TAG, "Initializing PvPush...");
+    PvPush.init(scheduler);
+
     RestartHelper.init(scheduler);
 
     ESP_LOGI(TAG, "Startup complete");
